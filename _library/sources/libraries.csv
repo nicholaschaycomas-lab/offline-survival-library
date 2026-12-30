@@ -1,0 +1,58 @@
+order,set,kiwix_folder,prefix,approx_gb,index_gb,what_it_is,built_with
+1,essential,other,zimgit-water_en,0.02,0.00,Water purification guides (zimgit collection),zimgit-water_en_2024-08.zim
+2,essential,other,usda-2015_en,0.02,0.00,USDA guides (2015 collection),usda-2015_en_2025-04.zim
+3,essential,other,zimgit-knots_en,0.03,0.00,Knots (zimgit collection),zimgit-knots_en_2024-08.zim
+4,essential,other,wikivet.net_en_all_maxi,0.05,0.03,WikiVet veterinary wiki,wikivet.net_en_all_maxi_2026-07a.zim
+5,essential,other,zimgit-medicine_en,0.07,0.01,First aid and medicine guides (zimgit collection),zimgit-medicine_en_2024-08.zim
+6,essential,stack_exchange,ham.stackexchange.com_en_all,0.07,0.03,Amateur radio questions and answers,ham.stackexchange.com_en_all_2026-10.zim
+7,essential,other,zimgit-food-preparation_en,0.09,0.00,Food preparation and storage guides (zimgit collection),zimgit-food-preparation_en_2025-04.zim
+8,essential,zimit,websters1913_en_all,0.09,0.07,Webster's 1913 dictionary,websters1913_en_all_2026-12a.zim
+9,essential,other,gardenology.org_en_all_full,0.10,0.10,Gardenology plant and gardening wiki,gardenology.org_en_all_2026-09.zim
+10,essential,stack_exchange,outdoors.stackexchange.com_en_all,0.13,0.04,Outdoors and wilderness questions and answers,outdoors.stackexchange.com_en_all_2026-10.zim
+11,essential,stack_exchange,cooking.stackexchange.com_en_all,0.22,0.11,Cooking questions and answers,cooking.stackexchange.com_en_all_2026-10.zim
+12,essential,stack_exchange,mechanics.stackexchange.com_en_all,0.32,0.09,Motor vehicle repair questions and answers,mechanics.stackexchange.com_en_all_2026-10.zim
+13,essential,libretexts,libretexts.org_en_workforce,0.48,0.08,"LibreTexts trades and workforce textbooks (construction, electrical, HVAC, welding, agriculture)",libretexts.org_en_workforce_2026-01.zim
+14,essential,zimit,cd3wdproject.org_en_all,0.53,0.19,"CD3WD appropriate technology library (farming, water, building, crafts, small industry)",cd3wdproject.org_en_all_2026-11.zim
+15,essential,other,appropedia_en_all_maxi,0.54,0.14,Appropedia: appropriate technology and sustainability how-tos,appropedia_en_all_maxi_2026-02.zim
+16,essential,other,zimgit-post-disaster_en,0.60,0.04,Post-disaster rebuilding guides (zimgit collection),zimgit-post-disaster_en_2024-05.zim
+17,essential,zimit,solar.lowtechmagazine.com_mul_all,0.65,0.02,Low-Tech Magazine: older and simpler technology for energy and daily life,solar.lowtechmagazine.com_mul_all_2025-01.zim
+18,essential,other,energypedia_en_all_maxi,0.74,0.08,"Energypedia: solar, hydro, biogas, cookstoves and small grids",energypedia_en_all_maxi_2026-06.zim
+19,essential,stack_exchange,gardening.stackexchange.com_en_all,0.87,0.06,Gardening and landscaping questions and answers,gardening.stackexchange.com_en_all_2026-10.zim
+20,essential,libretexts,libretexts.org_en_med,1.11,0.26,LibreTexts medicine and nursing textbooks,libretexts.org_en_med_2025-01.zim
+21,essential,zimit,medlineplus.gov_en_all,1.81,0.17,MedlinePlus: diseases and drugs in plain language,medlineplus.gov_en_all_2025-01.zim
+22,essential,zimit,ready.gov_en_all,1.92,0.02,Ready.gov: emergency preparedness guides,ready.gov_en_all_2026-10.zim
+23,essential,stack_exchange,diy.stackexchange.com_en_all,1.94,0.31,Home improvement and repair questions and answers,diy.stackexchange.com_en_all_2026-10.zim
+24,essential,other,mdwiki_en_all_maxi,2.14,0.61,MDWiki: medical articles from WikiProject Medicine,mdwiki_en_all_maxi_2025-11.zim
+25,standard,stack_exchange,sustainability.stackexchange.com_en_all,0.03,0.02,Sustainable living questions and answers,sustainability.stackexchange.com_en_all_2026-10.zim
+26,standard,stack_exchange,homebrew.stackexchange.com_en_all,0.03,0.03,Brewing and fermenting questions and answers,homebrew.stackexchange.com_en_all_2026-10.zim
+27,standard,stack_exchange,crafts.stackexchange.com_en_all,0.05,0.02,Crafts questions and answers,crafts.stackexchange.com_en_all_2026-10.zim
+28,standard,stack_exchange,pets.stackexchange.com_en_all,0.08,0.04,Pet care questions and answers,pets.stackexchange.com_en_all_2026-10.zim
+29,standard,stack_exchange,woodworking.stackexchange.com_en_all,0.10,0.03,Woodworking questions and answers,woodworking.stackexchange.com_en_all_2026-10.zim
+30,standard,stack_exchange,economics.stackexchange.com_en_all,0.11,0.07,Economics questions and answers,economics.stackexchange.com_en_all_2026-10.zim
+31,standard,stack_exchange,earthscience.stackexchange.com_en_all,0.12,0.03,Earth science and weather questions and answers,earthscience.stackexchange.com_en_all_2026-10.zim
+32,standard,stack_exchange,law.stackexchange.com_en_all,0.17,0.17,Law questions and answers,law.stackexchange.com_en_all_2026-10.zim
+33,standard,stack_exchange,politics.stackexchange.com_en_all,0.20,0.16,Politics and government questions and answers,politics.stackexchange.com_en_all_2026-10.zim
+34,standard,libretexts,libretexts.org_en_stats,0.20,0.14,LibreTexts statistics textbooks,libretexts.org_en_stats_2026-01.zim
+35,standard,stack_exchange,engineering.stackexchange.com_en_all,0.24,0.06,Engineering questions and answers,engineering.stackexchange.com_en_all_2026-10.zim
+36,standard,libretexts,libretexts.org_en_k12,0.34,0.04,LibreTexts school textbooks (K-12),libretexts.org_en_k12_2026-01.zim
+37,standard,other,theworldfactbook_en_all,0.38,0.07,CIA World Factbook,theworldfactbook_en_all_2026-02.zim
+38,standard,stack_exchange,chemistry.stackexchange.com_en_all,0.39,0.16,Chemistry questions and answers,chemistry.stackexchange.com_en_all_2026-10.zim
+39,standard,stack_exchange,biology.stackexchange.com_en_all,0.40,0.10,Biology questions and answers,biology.stackexchange.com_en_all_2026-10.zim
+40,standard,libretexts,libretexts.org_en_phys,0.52,0.21,LibreTexts physics textbooks,libretexts.org_en_phys_2026-01.zim
+41,standard,libretexts,libretexts.org_en_eng,0.63,0.16,LibreTexts engineering textbooks,libretexts.org_en_eng_2025-01.zim
+42,standard,libretexts,libretexts.org_en_math,0.77,0.57,LibreTexts math textbooks,libretexts.org_en_math_2026-01.zim
+43,standard,libretexts,libretexts.org_en_biz,0.78,0.35,LibreTexts business and accounting textbooks,libretexts.org_en_biz_2026-01.zim
+44,standard,libretexts,libretexts.org_en_geo,1.11,0.10,LibreTexts geology and earth science textbooks,libretexts.org_en_geo_2026-01.zim
+45,standard,stack_exchange,physics.stackexchange.com_en_all,1.71,1.04,Physics questions and answers,physics.stackexchange.com_en_all_2026-10.zim
+46,standard,libretexts,libretexts.org_en_socialsci,1.91,0.71,"LibreTexts social science textbooks (government, economics, sociology)",libretexts.org_en_socialsci_2025-01.zim
+47,standard,libretexts,libretexts.org_en_chem,2.03,0.92,LibreTexts chemistry textbooks,libretexts.org_en_chem_2025-01.zim
+48,standard,libretexts,libretexts.org_en_bio,2.09,0.34,LibreTexts biology textbooks (incl. agriculture and botany),libretexts.org_en_bio_2025-01.zim
+49,standard,other,open-textbook-library_en_all,3.13,0.36,Open Textbook Library: free college textbooks,open-textbook-library_en_all_2026-11c.zim
+50,standard,stack_exchange,electronics.stackexchange.com_en_all,3.97,0.86,Electronics design and repair questions and answers,electronics.stackexchange.com_en_all_2026-10.zim
+51,standard,ifixit,ifixit_en_all,3.97,0.61,"iFixit: repair guides for devices, tools and vehicles",ifixit_en_all_2026-12.zim
+52,standard,wikibooks,wikibooks_en_all_maxi,4.41,1.27,Wikibooks: free how-to books and textbooks,wikibooks_en_all_maxi_2026-10.zim
+53,standard,zimit,medcoe.army.mil_en_borden,5.70,0.17,Borden Institute military medicine textbooks (incl. Emergency War Surgery),medcoe.army.mil_en_borden_2026-12c.zim
+54,standard,zimit,armypubs_en_all,7.67,0.42,"US Army publications (field manuals on engineering, construction, water, medicine)",armypubs_en_all_2024-12.zim
+55,full,wikipedia,wikipedia_en_all_nopic,49.07,6.62,"English Wikipedia, text only (no pictures)",wikipedia_en_all_nopic_2026-06.zim
+56,full,zimit,survivorlibrary.com_en_all,205.21,7.95,"Survivor Library: about 7000 pre-1920s books on farming, crafts, medicine, tools and industry",survivorlibrary.com_en_all_2026-09.zim
+57,full,gutenberg,gutenberg_en_all,206.06,1.34,"Project Gutenberg: about 60,000 public-domain books in English",gutenberg_en_all_2025-11.zim

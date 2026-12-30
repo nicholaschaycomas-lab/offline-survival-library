@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+  html, body { margin: 0; height: 100%; font: 15px/1.4 system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  #panel { position: absolute; top: 10px; left: 10px; z-index: 2; background: #fff; border-radius: 8px;
+           box-shadow: 0 1px 6px rgba(0,0,0,.3); padding: 10px 12px; max-width: 290px; }
+  #panel h1 { font-size: 16px; margin: 0 0 6px; }
+  #panel p { margin: 6px 0; }
+  #find { width: 100%; box-sizing: border-box; padding: 6px; font-size: 15px; }
+  #results { max-height: 220px; overflow: auto; }
+  #results div { padding: 4px 2px; cursor: pointer; border-bottom: 1px solid #eee; }
+  #results div:hover { background: #eef4ff; }
+  #where { font-family: ui-monospace, monospace; font-size: 13px; }
+  label { cursor: pointer; }
+  .small { font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1 id="title">Map</h1>
+  <input id="find" placeholder="Find a street, place, or hospital, spring..." autocomplete="off">
+  <div id="results"></div>
+  <p class="topo"><label><input type="checkbox" id="sheets" checked> Show the printable topo map sheets</label></p>
+  <p class="small">Results start with the nearest to the middle of the map.</p>
+  <p class="small topo">Click inside a red box to open that topo map, which shows hills, creeks and springs.</p>
+  <p class="small">Click anywhere to see its position:<br><span id="where">-</span></p>
+  <p class="small">Street map from OpenStreetMap, <span id="date">date unknown</span>. Roads and buildings may have changed since.</p>
+</div>
+<script src="pmtiles.js"></script>
+<script src="basemaps.js"></script>
+<script type="module">
+import * as maplibregl from "./maplibre-gl.mjs";
+
+// Written by _library\get_maps.py: title, center, zoom, bounds, file, date
+const config = await fetch("map-config.json").then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null);
+if (!config) {
+  document.getElementById("title").textContent = "No map yet";
+  document.getElementById("results").textContent = "Download one for your area first: see docs\\MAPS.md.";
+  throw new Error("map-config.json is missing");
+}
+document.title = config.title + " (offline)";
+document.getElementById("title").textContent = config.title;
+document.getElementById("date").textContent = config.date;
+
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", protocol.tile);
+const here = location.href.replace(/[^/]*$/, "");
+
+const map = new maplibregl.Map({
+  container: "map",
+  center: config.center,
+  zoom: config.zoom,
+  minZoom: 6,
+  maxZoom: 18,
+  maxBounds: config.bounds,
+  style: {
+    version: 8,
+    glyphs: here + "fonts/{fontstack}/{range}.pbf",
+    sprite: here + "sprites/light",
+    sources: { protomaps: { type: "vector", url: "pmtiles://" + here + "../" + config.file,
+      attribution: "© OpenStreetMap contributors, Protomaps" } },
+    layers: basemaps.layers("protomaps", basemaps.namedFlavor("light"), { lang: "en" })
+  }
+});
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left");
+map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+
+function fmt(lat, lng) {
+  const dms = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = (a - d) * 60;
+    return `${d}° ${m.toFixed(3)}' ${v >= 0 ? p : n}`; };
+  return `${lat.toFixed(5)}, ${lng.toFixed(5)}<br>${dms(lat, "N", "S")}  ${dms(lng, "E", "W")}`;
+}
+
+// Topo sheet outlines: click one to open its printable PDF.
+let sheets = [];
+fetch("topo-sheets.json").then(r => r.json()).then(list => {
+  sheets = list;
+  if (!list.length) for (const e of document.querySelectorAll(".topo")) e.hidden = true;
+  map.on("load", add); if (map.loaded()) add();
+  function add() {
+    if (map.getSource("sheets")) return;
+    map.addSource("sheets", { type: "geojson", data: { type: "FeatureCollection", features: list.map(s => ({
+      type: "Feature", properties: { name: s.name, file: s.file },
+      geometry: { type: "Polygon", coordinates: [[[s.w, s.s], [s.e, s.s], [s.e, s.n], [s.w, s.n], [s.w, s.s]]] } })) } });
+    map.addLayer({ id: "sheet-lines", type: "line", source: "sheets", paint: { "line-color": "#c0392b", "line-width": 1.5, "line-opacity": 0.7 } });
+    map.addLayer({ id: "sheet-names", type: "symbol", source: "sheets", minzoom: 8, maxzoom: 12,
+      layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Medium"], "text-size": 13 },
+      paint: { "text-color": "#c0392b", "text-halo-color": "#fff", "text-halo-width": 1.5 } });
+  }
+}).catch(() => { for (const e of document.querySelectorAll(".topo")) e.hidden = true; });
+
+document.getElementById("sheets").addEventListener("change", e => {
+  for (const id of ["sheet-lines", "sheet-names"])
+    if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none");
+});
+
+map.on("click", e => {
+  const { lat, lng } = e.lngLat;
+  document.getElementById("where").innerHTML = fmt(lat, lng);
+  if (!document.getElementById("sheets").checked) return;
+  const s = sheets.find(s => lng >= s.w && lng <= s.e && lat >= s.s && lat <= s.n);
+  if (s) new maplibregl.Popup().setLngLat(e.lngLat)
+    .setHTML(`<b>${s.name}</b> topo map<br><a href="${here}../../${s.folder}/${s.file}" target="_blank">Open the PDF</a>`).addTo(map);
+});
+
+// Find: searches every place, street, building and water name on the map (names.json).
+const find = document.getElementById("find"), results = document.getElementById("results");
+let names = [], timer;
+fetch("names.json").then(r => r.json()).then(d => { names = d; });
+find.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+function miles(a, b) {
+  const r = Math.PI / 180, x = (b[0] - a[0]) * r * Math.cos((a[1] + b[1]) / 2 * r), y = (b[1] - a[1]) * r;
+  return Math.sqrt(x * x + y * y) * 3959;
+}
+function search() {
+  const q = find.value.trim().toLowerCase();
+  results.innerHTML = "";
+  if (q.length < 2) return;
+  const c = map.getCenter().toArray(), hits = [];
+  for (const s of sheets) if (s.name.toLowerCase().includes(q)) hits.push([s.name, "topo map sheet", (s.w + s.e) / 2, (s.s + s.n) / 2]);
+  for (const r of names) if (r[0].toLowerCase().includes(q) || r[1].includes(q)) hits.push(r);
+  // Nearest first; a name that starts with the words counts as a little nearer.
+  const score = r => miles(c, [r[2], r[3]]) - (r[0].toLowerCase().startsWith(q) ? 3 : 0);
+  hits.sort((a, b) => score(a) - score(b));
+  if (!hits.length) results.innerHTML = '<div class="small">Not found. Try part of the name, such as \"main\" or \"lake\", or a kind of place, such as \"hospital\", \"spring\" or \"fire station\".</div>';
+  for (const r of hits.slice(0, 50)) {
+    const d = document.createElement("div");
+    d.textContent = `${r[0]}  ·  ${r[1]}  ·  ${miles(c, [r[2], r[3]]).toFixed(1)} mi away`;
+    d.onclick = () => {
+      map.flyTo({ center: [r[2], r[3]], zoom: /place|sheet/.test(r[1]) ? 13 : 16 });
+      new maplibregl.Popup().setLngLat([r[2], r[3]]).setText(r[0]).addTo(map);
+    };
+    results.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>

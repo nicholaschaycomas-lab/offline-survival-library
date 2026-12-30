@@ -1,0 +1,29 @@
+# Downloaded or built on your own computer. Books and the index must never be published: many are copyrighted.
+*.zim
+*.pdf
+*.pmtiles
+*.part
+*.tmp
+*.log
+*.db
+*.building
+*.exe
+*.whl
+*.zip
+/_ai/.venv*/
+/_ai/ollama-models/
+/_library/*
+!/_library/*.py
+!/_library/*.ps1
+!/_library/guide.html
+!/_library/sources/
+/Kiwix/
+/Recovery Kit/packages/
+/_duplicates/
+/00 START HERE*
+/01 CHECKED ANSWERS*
+/Last Health Check.txt
+/10 Maps/Street map/viewer/map-config.json
+/10 Maps/Street map/viewer/topo-sheets.json
+/10 Maps/Street map/viewer/*names*.js*
+__pycache__/
